@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="DataSourcePerFileMappings">
+    <file url="file://$PROJECT_DIR$/sql/prepararMySQL.sql" value="66d88f04-beb5-4940-8203-3752b476e0e5" />
+    <file url="file://$PROJECT_DIR$/sql/sqlite/01-esquema.sql" value="f7b7beec-1e30-4b85-97cc-48040c7bea39" />
+    <file url="file://$PROJECT_DIR$/src/main/java/es/iesluisbraille/accesodatos/jardin/bloque03/ConsultaSelect.java" value="f7b7beec-1e30-4b85-97cc-48040c7bea39" />
+  </component>
+</project>
