@@ -1,4 +1,4 @@
-package Ejemplo;
+package Ejercicio1_NotasAlumnos;
 
 import java.net.*;
 import java.io.*;
@@ -134,7 +134,7 @@ public class Cliente {
         mostrarTexto("Puerto: [5050 por defecto] ");
         String puerto = escaner.nextLine();
         if (puerto.length() <= 0) puerto = "5050";
- 
+
         cliente.levantarConexion(ip, Integer.parseInt(puerto));
         cliente.abrirFlujos();
         cliente.menu();

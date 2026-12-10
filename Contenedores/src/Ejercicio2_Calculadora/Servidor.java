@@ -1,7 +1,10 @@
-package Ejemplo;
+package Ejercicio2_Calculadora;
 
+import java.io.DataInputStream;
 import java.net.*;
 import java.io.*;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.*;
 import java.util.*;
  
 public class Servidor {
@@ -12,8 +15,7 @@ public class Servidor {
     private DataOutputStream bufferDeSalida = null;
     final String COMANDO_TERMINACION = "salir()";
  
-    // Nombre del alumno -> sus notas (no distingue mayúsculas de minúsculas)
-    private final Map<String, List<Double>> alumnos = new TreeMap<>(String.CASE_INSENSITIVE_ORDER);
+    private final Path fichero = Paths.get("D:\\Users\\Alumno Mañana\\Documents\\2DAM\\Acceso_A_Datos\\Pruebas\\Contenedores\\src\\Ejercicio2_Calculadora\\operaciones.txt");
  
     public void levantarConexion(int puerto) {
         try {
@@ -54,72 +56,59 @@ public class Servidor {
         }
     }
  
-    // Formato de los mensajes: ADD;nombre;nota  |  LISTA  |  ALUMNO;nombre  |  MEDIA
+    // Formato de los mensajes: OPERACION;numero1;numero2
     public String procesar(String mensaje) {
         String[] partes = mensaje.split(";");
-        switch (partes[0]) {
-            case "ADD":
-                return partes.length == 3 ? anadirNota(partes[1], partes[2]) : "Datos incompletos";
-            case "LISTA":
-                return listarNotas();
-            case "ALUMNO":
-                return partes.length == 2 ? notaAlumno(partes[1]) : "Datos incompletos";
-            case "MEDIA":
-                return calcularMedia();
-            default:
-                return "Comando no reconocido";
-        }
-    }
+        if (partes.length != 3) return "Datos incompletos";
  
-    public String anadirNota(String nombre, String texto) {
         try {
-            double nota = Double.parseDouble(texto.trim().replace(',', '.'));
-            if (!(nota >= 0 && nota <= 10)) {
-                return "La nota debe estar entre 0 y 10";
+            double a = Double.parseDouble(partes[1].trim().replace(',', '.'));
+            double b = Double.parseDouble(partes[2].trim().replace(',', '.'));
+            double resultado;
+            String signo;
+ 
+            switch (partes[0]) {
+                case "SUMA":
+                    resultado = a + b;
+                    signo = "+";
+                    break;
+                case "RESTA":
+                    resultado = a - b;
+                    signo = "-";
+                    break;
+                case "PRODUCTO":
+                    resultado = a * b;
+                    signo = "*";
+                    break;
+                case "DIVISION":
+                    if (b == 0) return "No se puede dividir entre cero";
+                    resultado = a / b;
+                    signo = "/";
+                    break;
+                default:
+                    return "Comando no reconocido";
             }
-            alumnos.computeIfAbsent(nombre.trim(), k -> new ArrayList<>()).add(nota);
-            return "Nota " + nota + " añadida a " + nombre.trim();
+ 
+            String operacion = a + " " + signo + " " + b + " = " + resultado;
+            if (!guardarOperacion(operacion)) {
+                return operacion + " (no se pudo guardar en el fichero)";
+            }
+            return operacion;
         } catch (NumberFormatException e) {
-            return "La nota no es un número válido";
+            return "Número no válido";
         }
     }
  
-    private double media(List<Double> notas) {
-        double suma = 0;
-        for (double n : notas) {
-            suma += n;
+    // Añade la operación al final de operaciones.txt
+    private boolean guardarOperacion(String operacion) {
+        try {
+            Files.write(fichero, Collections.singletonList(operacion), StandardCharsets.UTF_8,
+                    StandardOpenOption.CREATE, StandardOpenOption.APPEND);
+            return true;
+        } catch (IOException e) {
+            mostrarTexto("Error al guardar operaciones.txt: " + e.getMessage() + "\n");
+            return false;
         }
-        return suma / notas.size();
-    }
- 
-    private String ficha(String nombre) {
-        List<Double> notas = alumnos.get(nombre);
-        return nombre + ": notas " + notas + " - media " + String.format("%.2f", media(notas));
-    }
- 
-    public String listarNotas() {
-        if (alumnos.isEmpty()) return "Todavía no hay notas";
-        StringBuilder sb = new StringBuilder();
-        for (String nombre : alumnos.keySet()) {
-            sb.append("\n  ").append(ficha(nombre));
-        }
-        return sb.toString();
-    }
- 
-    public String notaAlumno(String nombre) {
-        if (!alumnos.containsKey(nombre.trim())) return "No existe el alumno " + nombre.trim();
-        return ficha(nombre.trim());
-    }
- 
-    // Media de la clase: media de las medias de cada alumno
-    public String calcularMedia() {
-        if (alumnos.isEmpty()) return "Todavía no hay notas";
-        double suma = 0;
-        for (List<Double> notas : alumnos.values()) {
-            suma += media(notas);
-        }
-        return "La media de los " + alumnos.size() + " alumnos es: "
-                + String.format("%.2f", suma / alumnos.size());
     }
  
     public void enviar(String s) {

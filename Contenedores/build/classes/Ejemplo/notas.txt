@@ -1,4 +1,0 @@
-Pepe 7,
-María 5.2,
-Juan 2.7,
-Marta 4
