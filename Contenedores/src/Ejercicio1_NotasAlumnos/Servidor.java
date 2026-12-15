@@ -14,7 +14,7 @@ public class Servidor {
     final String COMANDO_TERMINACION = "salir()";
 
     // Fichero donde se guardan los alumnos y sus notas
-    private static final String FICHERO = "D:\\Users\\Alumno Mañana\\Documents\\2DAM\\Acceso_A_Datos\\Pruebas\\Contenedores\\src\\Ejemplo\\notas.txt";
+    private static final String FICHERO = "D:\\Users\\Alumno Mañana\\Documents\\2DAM\\Acceso_A_Datos\\Pruebas\\Contenedores\\src\\Ejercicio1_NotasAlumnos\\notas.txt";
  
     // Nombre del alumno -> sus notas (no distingue mayúsculas de minúsculas)
     private final Map<String, List<Double>> alumnos = new TreeMap<>(String.CASE_INSENSITIVE_ORDER);

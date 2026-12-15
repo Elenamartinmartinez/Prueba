@@ -78,7 +78,7 @@ public class Cliente {
                 mostrarTexto("2. Ver todas las notas");
                 mostrarTexto("3. Ver la nota de un alumno");
                 mostrarTexto("4. Ver la media de los alumnos");
-                mostrarTexto("(Escribe salir() para terminar)");
+                mostrarTexto("Escribe salir() para terminar");
  
                 switch (preguntar("Opción: ")) {
                     case "1": {
@@ -134,7 +134,7 @@ public class Cliente {
         mostrarTexto("Puerto: [5050 por defecto] ");
         String puerto = escaner.nextLine();
         if (puerto.length() <= 0) puerto = "5050";
-
+ 
         cliente.levantarConexion(ip, Integer.parseInt(puerto));
         cliente.abrirFlujos();
         cliente.menu();

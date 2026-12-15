@@ -1,2 +1,4 @@
-Elena;7.9
-Marcos;8.0
+Elena;8.99
+Idaira;0.0
+Marcos;10.0
+Paula;0.99
